@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUM — Infrastructure that scales</title>
+    <meta name="description" content="LUM STUDIOS — Engineering reliable systems for the next generation.">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root{--bg:#08090C;--bg2:#0D0F14;--card:#12141B;--elev:#1A1D27;--bdr:#222636;--bdr-l:#2C3148;--fg:#D4D8E0;--fg2:#8A8F9F;--mt:#555A68;--acc:#C8CCD4;--acc2:#E0E3E8;--acc-d:rgba(200,204,212,.06);--acc-b:rgba(200,204,212,.15)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden}
+        ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bdr-l);border-radius:3px}
+        #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+        nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,9,12,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr)}
+        .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.rv.v{opacity:1;transform:translateY(0)}
+        .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+        .glow{position:absolute;border-radius:50%;filter:blur(100px);opacity:.03;pointer-events:none;animation:gd 20s ease-in-out infinite alternate}
+        @keyframes gd{0%{transform:translate(0,0)}50%{transform:translate(20px,-25px)}100%{transform:translate(-10px,15px)}}
+        .acard{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:1.8rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s}
+        .acard::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0;transition:opacity .3s}
+        .acard:hover{border-color:var(--acc-b);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.2)}.acard:hover::before{opacity:1}
+        .aicon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--acc-d);color:var(--acc2);font-size:.95rem;margin-bottom:1rem;transition:transform .2s}.acard:hover .aicon{transform:scale(1.08)}
+        .divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr-l),transparent);max-width:600px;margin:0 auto}
+
+        /* ===== Modales ===== */
+        .mo{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+        .mo.open{opacity:1;pointer-events:all}
+        .mbox{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:2rem;max-width:600px;width:92%;max-height:85vh;overflow-y:auto;transform:translateY(12px) scale(.98);transition:transform .25s}
+        .mo.open .mbox{transform:translateY(0) scale(1)}
+        .legal{color:var(--fg2);line-height:1.8;font-size:.85rem}
+        .legal h3{color:var(--fg);font-size:.95rem;margin:1.2rem 0 .4rem;font-weight:600}
+        .legal p{margin-bottom:.6rem}
+        .mbox-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--bdr);background:none;color:var(--fg2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .15s;flex-shrink:0}
+        .mbox-close:hover{border-color:var(--acc-b);color:var(--fg);background:var(--acc-d)}
+        .legal-link{color:var(--acc);text-decoration:underline;cursor:pointer;transition:color .15s}
+        .legal-link:hover{color:var(--acc2)}
+
+        #mnav{position:fixed;inset:0;z-index:500;background:rgba(8,9,12,.85);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .25s}
+        #mnav.a{opacity:1;pointer-events:all}
+        #mnav a{font-size:1.2rem;font-weight:500;color:var(--fg2);text-decoration:none;transition:color .15s}#mnav a:hover{color:var(--fg)}
+        .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--acc),transparent);animation:sp 2s ease-in-out infinite}
+        @keyframes sp{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+        @media(max-width:768px){.ht{font-size:2.5rem!important}.hs{font-size:.9rem!important}.mbox{padding:1.5rem}}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    </style>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <!-- Nav -->
+    <nav>
+        <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
+            <a href="#" style="text-decoration:none;display:flex;align-items:center;gap:2px;" aria-label="LUM Home">
+                <canvas id="nav-icon" width="32" height="32"></canvas>
+                <canvas id="nav-text" width="78" height="32" style="margin-left:6px;"></canvas>
+            </a>
+            <div class="hidden md:flex items-center gap-7">
+                <a href="#about" class="text-sm hover:text-[var(--fg)] transition-colors" style="color:var(--fg2);text-decoration:none;">About</a>
+                <a href="#approach" class="text-sm hover:text-[var(--fg)] transition-colors" style="color:var(--fg2);text-decoration:none;">Approach</a>
+                <a href="#contact" class="text-sm hover:text-[var(--fg)] transition-colors" style="color:var(--fg2);text-decoration:none;">Contacto</a>
+            </div>
+            <div class="hidden md:flex items-center gap-4">
+                <a href="https://www.tiktok.com/@_lum_studios_" target="_blank" rel="noopener" class="text-sm hover:text-[var(--fg)] transition-colors" style="color:var(--fg2);text-decoration:none;" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <button class="md:hidden" style="background:none;border:none;color:var(--fg2);cursor:pointer;font-size:1.1rem;" onclick="document.getElementById('mnav').classList.add('a')" aria-label="Menú"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div id="mnav">
+        <button class="absolute top-4 right-5 text-xl" style="background:none;border:none;color:var(--fg2);cursor:pointer;" onclick="this.parentElement.classList.remove('a')" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+        <a href="#about" onclick="this.closest('#mnav').classList.remove('a')">About</a>
+        <a href="#approach" onclick="this.closest('#mnav').classList.remove('a')">Approach</a>
+        <a href="#contact" onclick="this.closest('#mnav').classList.remove('a')">Contacto</a>
+        <a href="https://www.tiktok.com/@_lum_studios_" target="_blank" rel="noopener"><i class="fab fa-tiktok mr-2"></i>TikTok</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-5" style="z-index:1;">
+        <div class="glow" style="width:500px;height:500px;background:var(--acc);top:-15%;left:-10%;"></div>
+        <div class="glow" style="width:400px;height:400px;background:#555;bottom:-10%;right:-8%;animation-delay:-10s;"></div>
+        <div class="rv mb-8 flex items-center justify-center" style="height:100px;">
+            <canvas id="hero-icon" width="80" height="80"></canvas>
+            <canvas id="hero-text" width="200" height="100" style="margin-left:12px;"></canvas>
+        </div>
+        <div class="text-center max-w-3xl mx-auto">
+            <div class="rv mb-4">
+                <span class="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full" style="color:var(--acc2);background:var(--acc-d);border:1px solid var(--acc-b);">LUM STUDIOS</span>
+            </div>
+            <h1 class="rv d1 ht" style="font-size:3.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;">
+                Infrastructure<br>that <span style="color:var(--acc2);">scales</span>
+            </h1>
+            <p class="rv d2 hs mt-5" style="font-size:1.05rem;color:var(--fg2);max-width:440px;margin-left:auto;margin-right:auto;line-height:1.6;">
+                Engineering reliable systems for the next generation
+            </p>
+            <div class="rv d3 flex items-center justify-center gap-3 mt-8">
+                <a href="#about" class="inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-lg transition-all" style="background:var(--fg);color:var(--bg);text-decoration:none;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Conocer más <i class="fas fa-arrow-down text-xs"></i></a>
+                <a href="#contact" class="inline-flex items-center gap-2 text-sm font-medium px-5 py-2.5 rounded-lg transition-all" style="background:transparent;color:var(--fg2);border:1px solid var(--bdr);text-decoration:none;" onmouseover="this.style.borderColor='var(--bdr-l)';this.style.color='var(--fg)'" onmouseout="this.style.borderColor='var(--bdr)';this.style.color='var(--fg2)'">Contacto</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2"><div class="scroll-line"></div></div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 px-5 relative" style="z-index:1;">
+        <div class="divider mb-20"></div>
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="rv"><span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--mt);">About</span></div>
+            <h2 class="rv d1 text-3xl md:text-4xl font-bold mt-4 mb-6" style="line-height:1.2;">Construimos sistemas que<br>no se rompen</h2>
+            <p class="rv d2 text-base" style="color:var(--fg2);line-height:1.8;max-width:520px;margin:0 auto;">LUM es una empresa de infraestructura de software y webs enfocada en construir sistemas confiables y escalables. Fundada con una misión clara: hacer que las herramientas potentes sean accesibles.</p>
+        </div>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="py-24 px-5 relative" style="z-index:1;">
+        <div class="divider mb-20"></div>
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="rv"><span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--mt);">Approach</span></div>
+                <h2 class="rv d1 text-3xl md:text-4xl font-bold mt-4">Cómo trabajamos</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="acard rv d2"><div class="aicon"><i class="fas fa-minimize"></i></div><h3 class="text-base font-semibold mb-2">Diseño minimalista</h3><p class="text-sm" style="color:var(--fg2);line-height:1.7;">Menos ruido, más funcionalidad. Cada elemento tiene un propósito. Si no aporta, no existe.</p></div>
+                <div class="acard rv d3"><div class="aicon"><i class="fas fa-arrow-up-right-dots"></i></div><h3 class="text-base font-semibold mb-2">Escalabilidad real</h3><p class="text-sm" style="color:var(--fg2);line-height:1.7;">Construido para crecer sin romperse. Arquitectura pensada para soportar lo que venga después.</p></div>
+                <div class="acard rv d4"><div class="aicon"><i class="fas fa-code"></i></div><h3 class="text-base font-semibold mb-2">Código limpio</h3><p class="text-sm" style="color:var(--fg2);line-height:1.7;">Si no se puede leer, no está terminado. Cada línea cuenta, cada decisión tiene una razón.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 px-5 relative" style="z-index:1;">
+        <div class="divider mb-20"></div>
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="rv"><span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--mt);">Contacto</span></div>
+            <h2 class="rv d1 text-3xl md:text-4xl font-bold mt-4 mb-4">Hablemos</h2>
+            <p class="rv d2 text-sm mb-8" style="color:var(--fg2);">¿Tienes un proyecto en mente? Escríbenos.</p>
+            <div class="rv d3 inline-flex items-center gap-3 px-5 py-3 rounded-xl" style="background:var(--card);border:1px solid var(--bdr);">
+                <i class="fas fa-envelope" style="color:var(--fg2);"></i>
+                <a href="mailto:lum.nexs@gmail.com" class="text-sm font-medium" style="color:var(--fg);text-decoration:none;">lum.nexs@gmail.com</a>
+            </div>
+            <div class="rv d4 flex items-center justify-center gap-4 mt-6">
+                <a href="https://www.tiktok.com/@_lum_studios_" target="_blank" rel="noopener" class="w-10 h-10 rounded-lg flex items-center justify-center transition-all" style="background:var(--card);border:1px solid var(--bdr);color:var(--fg2);text-decoration:none;" onmouseover="this.style.borderColor='var(--acc-b)';this.style.color='var(--fg)'" onmouseout="this.style.borderColor='var(--bdr)';this.style.color='var(--fg2)'" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer con botones reales (no links con onclick) -->
+    <footer class="py-10 px-5 relative" style="z-index:1;border-top:1px solid var(--bdr);">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                <a href="#" style="text-decoration:none;display:flex;align-items:center;gap:2px;" aria-label="LUM Home">
+                    <canvas id="ft-icon" width="24" height="24"></canvas>
+                    <canvas id="ft-text" width="60" height="24" style="margin-left:5px;"></canvas>
+                </a>
+                <div class="flex items-center gap-5 text-xs" style="color:var(--mt);">
+                    <button onclick="openModal('terms')" class="hover:text-[var(--fg2)] transition-colors bg-transparent border-none cursor-pointer" style="color:var(--mt);font-family:inherit;font-size:inherit;">Términos y Condiciones</button>
+                    <button onclick="openModal('priv')" class="hover:text-[var(--fg2)] transition-colors bg-transparent border-none cursor-pointer" style="color:var(--mt);font-family:inherit;font-size:inherit;">Privacidad</button>
+                    <a href="https://www.tiktok.com/@_lum_studios_" target="_blank" rel="noopener" class="hover:text-[var(--fg2)] transition-colors" style="color:var(--mt);text-decoration:none;">@_lum_studios_</a>
+                </div>
+                <span class="text-xs" style="color:var(--mt);">&copy; 2025 LUM STUDIOS. Todos los derechos reservados.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL: Términos y Condiciones ===== -->
+    <div class="mo" id="terms" onclick="if(event.target===this)closeModal()">
+        <div class="mbox">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-base font-bold">Términos y Condiciones</h2>
+                <button class="mbox-close" onclick="closeModal()" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="text-xs mb-4" style="color:var(--mt);">Última actualización: 1 de enero de 2025</p>
+            <div class="legal">
+                <h3>1. Aceptación de los Términos</h3>
+                <p>Al acceder, navegar o utilizar cualquiera de los sitios web, plataformas, herramientas, productos o servicios proporcionados por LUM STUDIOS (en adelante, "el Servicio"), el usuario acepta quedar vinculado por los presentes Términos y Condiciones en su totalidad. Si el usuario no está de acuerdo con alguno de los términos aquí establecidos, deberá cesar de forma inmediata el uso del Servicio.</p>
+                <p>El uso continuado del Servicio después de la publicación de cualquier modificación constituye la aceptación tácita de dichos cambios.</p>
+
+                <h3>2. Descripción del Servicio</h3>
+                <p>LUM STUDIOS ofrece servicios de diseño, desarrollo e implementación de infraestructura de software, aplicaciones web, dashboards analíticos, sistemas de gestión y herramientas digitales en general. Los servicios pueden incluir, sin limitarse a: consultoría técnica, desarrollo a medida, integración de sistemas, mantenimiento y soporte.</p>
+                <p>LUM STUDIOS se reserva el derecho de modificar, suspender, discontinuar o cancelar total o parcialmente el Servicio en cualquier momento, sin necesidad de aviso previo, siempre que actúe de buena fe y sin perjudicar injustamente los derechos del usuario.</p>
+
+                <h3>3. Requisitos de Uso</h3>
+                <p>Para utilizar el Servicio, el usuario declara y garantiza que: (a) tiene la capacidad legal para celebrar vínculos contractuales vinculantes; (b) cuenta con al menos 13 años de edad, o cuenta con el consentimiento expreso de un padre o tutor legal en caso de ser menor de esa edad; (c) proporciona información veraz, precisa y completa en los formularios de contacto y registros; (d) no utilizará el Servicio para fines ilícitos, fraudulentos, difamatorios o que puedan causar daño a terceros.</p>
+
+                <h3>4. Propiedad Intelectual</h3>
+                <p>Todos los derechos de propiedad intelectual derivados del Servicio, incluyendo pero no limitándose a: código fuente, diseño gráfico, interfaces de usuario, logotipos, marcas comerciales, nombres comerciales, documentación técnica, bibliotecas de software, arquitectura de sistemas y cualquier otro material creado por LUM STUDIOS, son y seguirán siendo propiedad exclusiva de LUM STUDIOS.</p>
+                <p>Queda expresamente prohibida la reproducción, distribución, modificación, adaptación, traducción, ingeniería inversa, descompilación, desensamblado, alquiler, préstamo, sublicencia o cualquier otra forma de explotación del Servicio o de cualquiera de sus componentes, sin el consentimiento previo y por escrito de LUM STUDIOS.</p>
+                <p>El contenido generado por el usuario a través del Servicio (textos, imágenes, datos) sigue perteneciendo al usuario. Sin embargo, el usuario otorga a LUM STUDIOS una licencia limitada, no exclusiva, gratuita y revocable para utilizar dicho contenido exclusivamente en la medida necesaria para la prestación del Servicio.</p>
+
+                <h3>5. Uso Aceptable</h3>
+                <p>El usuario se compromete a no utilizar el Servicio para: (a) realizar actividades que violen leyes, reglamentos o normativas locales, nacionales o internacionales aplicables; (b) transmitir, distribuir o almacenar contenido que sea ilegal, amenazante, abusivo, acosador, difamatorio, obsceno, invasivo de la privacidad de terceros, o que pueda causar daño a menores de edad; (c) intentar acceder sin autorización a sistemas, redes, servidores o bases de datos conectados al Servicio; (d) interferir con el funcionamiento técnico del Servicio, incluyendo pero no limitándose a la introducción de virus, malware, código malicioso o cualquier tecnología destructiva; (e) realizar acciones que puedan sobrecargar, dañar o deteriorar la infraestructura técnica del Servicio; (f) utilizar el Servicio de manera que infrinja los derechos de propiedad intelectual de terceros.</p>
+
+                <h3>6. Confidencialidad</h3>
+                <p>Ambas partes se comprometen a mantener en estricta confidencialidad cualquier información técnica, comercial, estratégica o financiera que se intercambie durante la prestación del Servicio. Esta obligación de confidencialidad persistirá durante un período de dos (2) años después de la finalización de la relación contractual, sin importar la causa de terminación.</p>
+
+                <h3>7. Limitación de Responsabilidad</h3>
+                <p>En la máxima medida permitida por la legislación aplicable, LUM STUDIOS no será responsable ante el usuario ni ante terceros por: (a) daños directos, indirectos, incidentales, consecuentes, especiales o punitivos; (b) pérdida de datos, ingresos, beneficios, oportunidades de negocio o goodwill; (c) interrupciones del servicio, errores de software, fallos de rendimiento o indisponibilidad temporal; (d) acciones u omisiones de terceros, incluyendo proveedores de servicios de telecomunicaciones, hosting o infraestructura cloud.</p>
+                <p>Esta limitación de responsabilidad se aplica independientemente de la base legal en la que se fundamente la reclamación, ya sea contractual, extracontractual (incluyendo negligencia) o de cualquier otro tipo.</p>
+
+                <h3>8. Indemnización</h3>
+                <p>El usuario acepta indemnizar, defender y mantener indemne a LUM STUDIOS, sus fundadores, empleados, colaboradores y afiliados frente a cualquier reclamación, demanda, pérdida, daño, gasto (incluyendo honorarios legales razonables) que surja directa o indirectamente del uso que el usuario haga del Servicio, del incumplimiento de los presentes Términos, o de la violación de cualquier derecho de terceros.</p>
+
+                <h3>9. Duración y Terminación</h3>
+                <p>Los presentes Términos entrarán en vigor en el momento en que el usuario acceda al Servicio por primera vez y se mantendrán vigentes indefinidamente. LUM STUDIOS podrá resolver la relación contractual en cualquier momento y sin necesidad de preaviso en caso de incumplimiento grave por parte del usuario.</p>
+                <p>El usuario podrá dejar de utilizar el Servicio en cualquier momento. Las disposiciones de propiedad intelectual, confidencialidad, limitación de responsabilidad e indemnización sobrevivirán a la terminación de los presentes Términos.</p>
+
+                <h3>10. Modificaciones</h3>
+                <p>LUM STUDIOS se reserva el derecho de modificar los presentes Términos en cualquier momento. Las modificaciones se considerarán aceptadas a partir de su publicación en esta página. Se recomienda al usuario revisar periódicamente estos Términos. Si el usuario continúa utilizando el Servicio después de la publicación de modificaciones, se entenderá que acepta las nuevas condiciones.</p>
+
+                <h3>11. Ley Aplicable y Jurisdicción</h3>
+                <p>Los presentes Términos se regirán e interpretarán de acuerdo con las leyes aplicables en la jurisdicción correspondiente al domicilio fiscal de LUM STUDIOS. Cualquier controversia que surja en relación con estos Términos será sometida a los tribunales competentes de dicha jurisdicción, renunciando expresamente el usuario a cualquier otro fuero que pudiera corresponderle.</p>
+
+                <h3>12. Disposiciones Generales</h3>
+                <p>Si cualquier disposición de los presentes Términos fuera declarada nula o inexigible por un tribunal competente, las restantes disposiciones mantendrán su plena vigencia y efecto. La incapacidad de LUM STUDIOS para ejercer cualquiera de los derechos aquí establecidos no constituirá una renuncia a dicho derecho. Los presentes Términos constituyen el acuerdo completo entre el usuario y LUM STUDIOS en relación con el uso del Servicio, reemplazando cualquier acuerdo anterior.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL: Política de Privacidad ===== -->
+    <div class="mo" id="priv" onclick="if(event.target===this)closeModal()">
+        <div class="mbox">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-base font-bold">Política de Privacidad</h2>
+                <button class="mbox-close" onclick="closeModal()" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="text-xs mb-4" style="color:var(--mt);">Última actualización: 1 de enero de 2025</p>
+            <div class="legal">
+                <p>LUM STUDIOS ("nosotros", "nuestro") se compromete a proteger la privacidad de los usuarios de nuestros servicios. Esta Política de Privacidad describe qué información recopilamos, cómo la utilizamos, con quién la compartimos y qué derechos tiene el usuario sobre sus datos personales.</p>
+
+                <h3>1. Responsable del Tratamiento</h3>
+                <p>El responsable del tratamiento de los datos personales recogidos a través de este sitio web y nuestros servicios es LUM STUDIOS, con domicilio fiscal en la jurisdicción correspondiente. Para cualquier consulta relacionada con la protección de datos, el usuario puede contactarnos a través de <span class="legal-link" onclick="closeModal()">lum.nexs@gmail.com</span>.</p>
+
+                <h3>2. Datos que Recopilamos</h3>
+                <p><strong>Datos proporcionados voluntariamente:</strong> A través de formularios de contacto, solicitudes de presupuesto o correos electrónicos, podemos recopilar: nombre completo, dirección de correo electrónico, nombre de la empresa o proyecto, descripción del proyecto, número de teléfono (si se proporciona voluntariamente) y cualquier otra información que el usuario decida incluir en sus comunicaciones.</p>
+                <p><strong>Datos de navegación:</strong> Utilizamos cookies técnicas esenciales para el correcto funcionamiento del sitio web. Estas cookies no recopilan información personal identificable. Recopilamos de forma anónima datos técnicos como: dirección IP (anonimizada), tipo y versión del navegador, sistema operativo, páginas visitadas, fecha y hora de acceso, tiempo de permanencia, y fuente de tráfico. Estos datos se utilizan exclusivamente con fines analíticos internos y de mejora del servicio.</p>
+                <p><strong>Datos que NO recopilamos:</strong> LUM STUDIOS no utiliza cookies de rastreo, cookies de publicidad, cookies de redes sociales, píxeles de seguimiento, ni servicios de analítica de terceros (como Google Analytics). No realizamos perfilado de usuarios, ni creamos perfiles publicitarios, ni vendemos datos a redes publicitarias.</p>
+
+                <h3>3. Finalidad del Tratamiento</h3>
+                <p>Los datos personales del usuario son tratados con las siguientes finalidades: (a) responder a consultas, solicitudes de presupuesto y propuestas de colaboración; (b) gestionar la relación contractual derivada de la prestación de servicios; (c) enviar comunicaciones relacionadas directamente con el proyecto del usuario; (d) mejorar la calidad técnica y la experiencia de usuario de nuestros servicios; (e) cumplir con obligaciones legales aplicables.</p>
+                <p>No utilizaremos los datos del usuario para finalidades incompatibles con las descritas anteriormente sin contar con su consentimiento previo y expreso.</p>
+
+                <h3>4. Base Legal del Tratamiento</h3>
+                <p>El tratamiento de los datos personales se fundamenta en las siguientes bases legales: (a) <strong>Consentimiento</strong> del usuario, cuando este proporciona voluntariamente sus datos a través de formularios de contacto; (b) <strong>Ejecución contractual</strong>, cuando los datos son necesarios para la prestación del servicio solicitado; (c) <strong>Interés legítimo</strong>, para el tratamiento de datos de navegación anónimos con fines de mejora del servicio; (d) <strong>Obligación legal</strong>, cuando exista un requerimiento legal o regulatorio que nos obligue a tratar determinados datos.</p>
+
+                <h3>5. Compartir Datos con Terceros</h3>
+                <p>LUM STUDIOS <strong>no vende, alquila, intercambia ni comercializa</strong> información personal del usuario con terceros bajo ninguna circunstancia.</p>
+                <p>Los datos del usuario solo pueden ser compartidos en los siguientes supuestos: (a) con proveedores de servicios técnicos esenciales (hosting, infraestructura cloud) bajo acuerdos de tratamiento de datos con garantías adecuadas; (b) cuando sea necesario para cumplir con una obligación legal, requerimiento regulatorio, orden judicial o solicitud de autoridad competente; (c) para proteger los derechos, la propiedad o la seguridad de LUM STUDIOS, sus usuarios o terceros.</p>
+
+                <h3>6. Transferencias Internacionales</h3>
+                <p>En caso de que los servicios de infraestructura técnica utilizados por LUM STUDIOS impliquen el almacenamiento o procesamiento de datos fuera de la jurisdicción del usuario, LUM STUDIOS garantizará que las transferencias internacionales se realicen con las garantías adecuadas, conforme a las disposiciones aplicables en materia de protección de datos, y que el nivel de protección del país destinatario sea equivalente al de la legislación aplicable.</p>
+
+                <h3>7. Retención de Datos</h3>
+                <p>Los datos personales del usuario se conservarán únicamente durante el tiempo necesario para cumplir con las finalidades para las que fueron recopilados, incluyendo: (a) la duración de la relación contractual derivada del proyecto; (b) el plazo de prescripción de las posibles responsabilidades legales; (c) el tiempo requerido por disposiciones legales o regulatorias específicas.</p>
+                <p>Una vez transcurrido el período de retención aplicable, los datos personales se eliminarán de forma segura de nuestros sistemas, a menos que su conservación sea necesaria por otra finalidad legítima.</p>
+
+                <h3>8. Seguridad de los Datos</h3>
+                <p>LUM STUDIOS implementa medidas técnicas y organizativas apropiadas y proporcionales al riesgo para proteger los datos personales del usuario contra acceso no autorizado, pérdida, destrucción, alteración, divulgación o cualquier otra forma de tratamiento indebido. Estas medidas incluyen: cifrado de comunicaciones (TLS 1.3), controles de acceso lógicos, auditorías periódicas de seguridad, y selección cuidadosa de proveedores de servicios técnicos con estándares de seguridad certificados.</p>
+                <p>A pesar de implementar estas medidas, ningún sistema de transmisión o almacenamiento de datos es completamente infalible. LUM STUDIOS no podrá garantizar la seguridad absoluta de la información transmitida a través de redes públicas de comunicación.</p>
+
+                <h3>9. Derechos del Usuario</h3>
+                <p>El usuario tiene derecho a ejercer los siguientes derechos en relación con sus datos personales: (a) <strong>Acceso:</strong> solicitar confirmación de si se están tratando datos personales suyos y obtener una copia de dichos datos; (b) <strong>Rectificación:</strong> solicitar la corrección de datos inexactos o incompletos; (c) <strong>Supresión:</strong> solicitar la eliminación de sus datos personales cuando ya no sean necesarios para la finalidad para la que fueron recopilados; (d) <strong>Portabilidad:</strong> recibir sus datos en un formato estructurado, de uso común y lectura mecánica, y transmitirlos a otro responsable de tratamiento; (e) <strong>Oposición:</strong> oponerse al tratamiento de sus datos en determinadas circunstancias, incluyendo el tratamiento basado en intereses legítimos; (f) <strong>Limitación:</strong> solicitar la restricción del tratamiento de sus datos en determinados supuestos.</p>
+                <p>Para ejercer cualquiera de estos derechos, el usuario puede contactarnos en <span class="legal-link" onclick="closeModal()">lum.nexs@gmail.com</span>. LUM STUDIOS responderá a la solicitud en un plazo máximo de treinta (30) días hábiles. En caso de que la solicitud sea compleja, dicho plazo podrá prorrogarse en dos meses adicionales, con notificación al usuario.</p>
+
+                <h3>10. Cookies</h3>
+                <p>Nuestro sitio web utiliza únicamente <strong>cookies técnicas esenciales</strong> que son necesarias para el funcionamiento básico del sitio. Estas cookies no requieren consentimiento previo del usuario conforme a la legislación vigente. No utilizamos cookies de preferencias, de estadísticas, de marketing ni de redes sociales de terceros.</p>
+                <p>El usuario puede configurar su navegador para bloquear o eliminar las cookies existentes. La desactivación de cookies técnicas esenciales puede afectar la funcionalidad del sitio web.</p>
+
+                <h3>11. Menores de Edad</h3>
+                <p>Nuestros servicios no están dirigidos a menores de 13 años. No recopilamos conscientemente datos personales de menores de esa edad. Si LUM STUDIOS tiene conocimiento de que ha recopilado datos personales de un menor de 13 años, procederá a eliminarlos de forma inmediata. Los padres o tutores que consideren que su hijo ha proporcionado datos personales sin su consentimiento pueden contactarnos en <span class="legal-link" onclick="closeModal()">lum.nexs@gmail.com</span> para solicitar su eliminación.</p>
+
+                <h3>12. Modificaciones</h3>
+                <p>LUM STUDIOS se reserva el derecho de modificar la presente Política de Privacidad en cualquier momento. Las modificaciones se publicarán en esta página con indicación de la fecha de última actualización. Se recomienda al usuario revisar periódicamente esta política. Los cambios significativos serán comunicados a través de los canales ordinarios de contacto cuando sea razonablemente posible.</p>
+
+                <h3>13. Contacto</h3>
+                <p>Para cualquier consulta, solicitud o reclamación relacionada con la protección de datos personales, el usuario puede contactar a LUM STUDIOS a través de <span class="legal-link" onclick="closeModal()">lum.nexs@gmail.com</span>. Se responderá en un plazo máximo de diez (10) días hábiles a las solicitudes de contacto.</p>
+            </div>
+        </div>
+    </div>
+
+<script>
+/* ===== Colores del logo ===== */
+const IC = '#C8CCD4';
+const TX = '#A0A5B0';
+
+function drawIcon(c, color) {
+    const s = c.width, ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, s, s);
+    const r = Math.max(1, s * 0.03);
+    ctx.fillStyle = color + '15';
+    rr(ctx, 0, 0, s, s, s * 0.18); ctx.fill();
+    ctx.fillStyle = color;
+    rr(ctx, s*.22, s*.25, s*.10, s*.50, r); ctx.fill();
+    rr(ctx, s*.22, s*.65, s*.28, s*.10, r); ctx.fill();
+    rr(ctx, s*.58, s*.25, s*.10, s*.40, r); ctx.fill();
+    rr(ctx, s*.72, s*.35, s*.10, s*.30, r); ctx.fill();
+    rr(ctx, s*.58, s*.55, s*.24, s*.10, r); ctx.fill();
+}
+function rr(ctx,x,y,w,h,r){r=Math.max(0,Math.min(r,Math.min(w,h)/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+
+function drawLUM(c, color) {
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = color;
+    ctx.font = `700 ${c.height * 0.85}px 'Space Grotesk', sans-serif`;
+    ctx.textBaseline = 'alphabetic';
+    ctx.letterSpacing = '0.25em';
+    ctx.fillText('LUM', 0, c.height * 0.82);
+    ctx.letterSpacing = '0px';
+}
+
+function renderAll() {
+    drawIcon(document.getElementById('nav-icon'), IC);
+    drawLUM(document.getElementById('nav-text'), TX);
+    drawIcon(document.getElementById('hero-icon'), IC);
+    drawLUM(document.getElementById('hero-text'), TX);
+    drawIcon(document.getElementById('ft-icon'), IC);
+    drawLUM(document.getElementById('ft-text'), TX);
+}
+
+/* ===== Modales — sistema robusto con funciones separadas ===== */
+function openModal(id) {
+    // Cerrar todos los modales abiertos primero
+    document.querySelectorAll('.mo').forEach(function(m) {
+        m.classList.remove('open');
+    });
+    // Abrir el solicitado
+    var modal = document.getElementById(id);
+    if (modal) {
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+}
+function closeModal() {
+    document.querySelectorAll('.mo').forEach(function(m) {
+        m.classList.remove('open');
+    });
+    document.body.style.overflow = '';
+}
+// Cerrar con Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+});
+
+/* ===== Partículas ===== */
+(function(){
+    var c = document.getElementById('particles'), x = c.getContext('2d');
+    var ps = [], mx = {x:-999, y:-999};
+    var N = innerWidth < 768 ? 25 : 45;
+    var CD = innerWidth < 768 ? 60 : 90;
+    function rs() { c.width = innerWidth; c.height = innerHeight; } rs();
+    addEventListener('resize', rs);
+    document.addEventListener('mousemove', function(e) { mx.x = e.clientX; mx.y = e.clientY; });
+    document.addEventListener('mouseleave', function() { mx.x = -999; mx.y = -999; });
+    for (var i = 0; i < N; i++) ps.push({x:Math.random()*c.width, y:Math.random()*c.height, vx:(Math.random()-.5)*.15, vy:(Math.random()-.5)*.15, s:Math.random()*1.2+.3, o:Math.random()*.15+.04});
+    (function loop(){
+        x.clearRect(0,0,c.width,c.height);
+        ps.forEach(function(p){
+            p.x+=p.vx; p.y+=p.vy;
+            if(p.x<0||p.x>c.width)p.vx*=-1;
+            if(p.y<0||p.y>c.height)p.vy*=-1;
+            var dx=p.x-mx.x, dy=p.y-mx.y, d=Math.sqrt(dx*dx+dy*dy);
+            if(d<120){var f=(120-d)/120*.008; p.vx+=dx*f; p.vy+=dy*f;}
+            var sp=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
+            if(sp>.5){p.vx*=.998; p.vy*=.998;}
+            x.beginPath(); x.arc(p.x,p.y,Math.max(.3,p.s),0,Math.PI*2);
+            x.fillStyle='rgba(160,165,176,'+p.o+')'; x.fill();
+        });
+        for(var i=0;i<ps.length;i++) for(var j=i+1;j<ps.length;j++){
+            var dx=ps[i].x-ps[j].x, dy=ps[i].y-ps[j].y, d=Math.sqrt(dx*dx+dy*dy);
+            if(d<CD){x.beginPath();x.moveTo(ps[i].x,ps[i].y);x.lineTo(ps[j].x,ps[j].y);x.strokeStyle='rgba(160,165,176,'+(1-d/CD)*.05+')';x.lineWidth=.5;x.stroke();}
+        }
+        requestAnimationFrame(loop);
+    })();
+})();
+
+/* ===== Scroll ===== */
+var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('v'); });
+}, {threshold: 0.1, rootMargin: '0px 0px -30px 0px'});
+document.querySelectorAll('.rv').forEach(function(el) { obs.observe(el); });
+
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+        var t = document.querySelector(this.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+    });
+});
+
+/* ===== Init logo ===== */
+document.fonts.ready.then(function() { renderAll(); });
+setTimeout(renderAll, 500);
+</script>
+</body>
+</html>
