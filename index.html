@@ -83,11 +83,11 @@
         <div class="glow" style="width:400px;height:400px;background:#555;bottom:-10%;right:-8%;animation-delay:-10s;"></div>
         <div class="rv mb-8 flex items-center justify-center" style="height:100px;">
             <canvas id="hero-icon" width="80" height="80"></canvas>
-            <canvas id="hero-text" width="200" height="100" style="margin-left:12px;"></canvas>
+            <canvas id="hero-text" width="240" height="100" style="margin-left:12px;"></canvas>
         </div>
         <div class="text-center max-w-3xl mx-auto">
             <div class="rv mb-4">
-                <span class="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full" style="color:var(--acc2);background:var(--acc-d);border:1px solid var(--acc-b);">LUM STUDIOS</span>
+                <span class="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full" style="color:var(--mt);background:var(--acc-d);border:1px solid var(--bdr);">Logic Unit Matrix</span>
             </div>
             <h1 class="rv d1 ht" style="font-size:3.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;">
                 Infrastructure<br>that <span style="color:var(--acc2);">scales</span>
@@ -146,7 +146,7 @@
         </div>
     </section>
 
-    <!-- Footer con botones reales (no links con onclick) -->
+    <!-- Footer -->
     <footer class="py-10 px-5 relative" style="z-index:1;border-top:1px solid var(--bdr);">
         <div class="max-w-5xl mx-auto">
             <div class="flex flex-col md:flex-row items-center justify-between gap-5">
@@ -319,29 +319,17 @@ function renderAll() {
     drawLUM(document.getElementById('ft-text'), TX);
 }
 
-/* ===== Modales — sistema robusto con funciones separadas ===== */
+/* ===== Modales ===== */
 function openModal(id) {
-    // Cerrar todos los modales abiertos primero
-    document.querySelectorAll('.mo').forEach(function(m) {
-        m.classList.remove('open');
-    });
-    // Abrir el solicitado
+    document.querySelectorAll('.mo').forEach(function(m) { m.classList.remove('open'); });
     var modal = document.getElementById(id);
-    if (modal) {
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
+    if (modal) { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
 }
 function closeModal() {
-    document.querySelectorAll('.mo').forEach(function(m) {
-        m.classList.remove('open');
-    });
+    document.querySelectorAll('.mo').forEach(function(m) { m.classList.remove('open'); });
     document.body.style.overflow = '';
 }
-// Cerrar con Escape
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeModal();
-});
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
 
 /* ===== Partículas ===== */
 (function(){
